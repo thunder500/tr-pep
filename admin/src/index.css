@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root { color-scheme: light; }
+html.dark { color-scheme: dark; }
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f6f8f7;
+  color: #0f172a;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Interactive elements show the hand cursor */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+a[href],
+label[for],
+summary,
+select,
+input[type="checkbox"],
+input[type="radio"] {
+  cursor: pointer;
+}
+
+/* Clickable images (wrapped in a link or button) get the hand cursor too */
+a[href] img,
+button img,
+[role="button"] img {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   Dark mode = the storefront's dark-green palette (oklch).
+   Mapped onto the admin's hardcoded utility classes so the
+   whole admin flips to green without touching every component.
+   ============================================================ */
+html.dark body { background: oklch(0.16 0.02 160); color: oklch(0.97 0.01 150); }
+
+/* surfaces */
+.dark .bg-white { background-color: oklch(0.2 0.025 160) !important; }
+.dark .bg-slate-50 { background-color: oklch(0.235 0.025 160) !important; }
+.dark .bg-slate-100 { background-color: oklch(0.255 0.025 160) !important; }
+
+/* foreground text */
+.dark .text-slate-900 { color: oklch(0.97 0.01 150) !important; }
+.dark .text-slate-700, .dark .text-slate-600 { color: oklch(0.85 0.015 150) !important; }
+.dark .text-slate-500, .dark .text-slate-400 { color: oklch(0.7 0.02 150) !important; }
+
+/* borders / dividers (border-slate-100 + first row of a divide-y were leaking white) */
+.dark .border-slate-200, .dark .border-slate-300, .dark .border-slate-100 { border-color: oklch(0.3 0.03 160) !important; }
+.dark .divide-slate-100 > :not([hidden]) { border-color: oklch(0.28 0.03 160) !important; }
+
+/* emerald accents */
+.dark .bg-emerald-50 { background-color: oklch(0.26 0.05 152) !important; }
+.dark .bg-emerald-100 { background-color: oklch(0.3 0.06 152) !important; }
+.dark .border-emerald-200, .dark .border-emerald-300 { border-color: oklch(0.4 0.08 152) !important; }
+.dark .text-emerald-700, .dark .text-emerald-900 { color: oklch(0.82 0.16 150) !important; }
+.dark .text-emerald-600 { color: oklch(0.78 0.16 150) !important; }
+
+/* red / error */
+.dark .bg-red-50 { background-color: oklch(0.26 0.06 25) !important; }
+.dark .bg-red-100 { background-color: oklch(0.3 0.08 25) !important; }
+.dark .text-red-600, .dark .text-red-700 { color: oklch(0.82 0.13 25) !important; }
+.dark .border-red-200 { border-color: oklch(0.42 0.1 25) !important; }
+
+/* order status badges (amber = pending, blue = paid) */
+.dark .bg-amber-100 { background-color: oklch(0.3 0.06 75) !important; }
+.dark .text-amber-700 { color: oklch(0.82 0.13 75) !important; }
+.dark .bg-blue-100 { background-color: oklch(0.3 0.06 250) !important; }
+.dark .text-blue-700 { color: oklch(0.82 0.13 250) !important; }
+
+/* hovers */
+.dark .hover\:bg-slate-50:hover { background-color: oklch(0.255 0.025 160) !important; }
+.dark .hover\:bg-emerald-50:hover { background-color: oklch(0.28 0.05 152) !important; }
+.dark .hover\:bg-red-50:hover { background-color: oklch(0.28 0.06 25) !important; }
+.dark .hover\:text-slate-900:hover { color: oklch(0.97 0.01 150) !important; }
+.dark .hover\:text-emerald-900:hover { color: oklch(0.88 0.16 150) !important; }
+
+/* form fields */
+.dark input, .dark select, .dark textarea {
+  color: oklch(0.97 0.01 150);
+  background-color: oklch(0.2 0.025 160);
+}
+.dark input::placeholder, .dark textarea::placeholder { color: oklch(0.6 0.02 150); }
+
+/* smooth theme transition on common surfaces */
+.bg-white, .bg-slate-50, .border-slate-200, .text-slate-900, .text-slate-600 {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}

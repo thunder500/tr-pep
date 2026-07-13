@@ -1,0 +1,11 @@
+{
+  "name": "trusted-pep",
+  "private": true,
+  "packageManager": "bun@1.3.12",
+  "workspaces": ["frontstore", "customer", "admin"],
+  "scripts": {
+    "dev:store": "bun --filter frontstore dev",
+    "dev:admin": "bun --filter admin dev",
+    "test": "bun --filter frontstore test"
+  }
+}

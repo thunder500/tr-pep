@@ -1,0 +1,22 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+dist-ssr
+.vercel
+
+# Local env / secrets — never commit
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs & editor
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+
+.vercel
+.env*

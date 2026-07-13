@@ -1,0 +1,9 @@
+{
+  "installCommand": "bun install",
+  "buildCommand": "vite build",
+  "outputDirectory": "dist",
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "customer",
+  "private": true,
+  "type": "module",
+  "description": "Customer account module (Supabase auth + login/account UI) shared by the frontstore app.",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "react": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0"
+  }
+}
